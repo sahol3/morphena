@@ -1,0 +1,6 @@
+gate,value,target,margin,passed
+answer_accuracy,1.0,0.95,0.05,True
+citation_integrity,1.0,1.0,0.0,True
+package_index_integrity,1.0,1.0,0.0,True
+lift_vs_best_packaged_existing,55.51,50.0,5.51,True
+lift_vs_best_dense_packaged_stress,43.41,25.0,18.41,True

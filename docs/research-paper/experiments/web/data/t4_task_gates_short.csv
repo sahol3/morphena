@@ -1,0 +1,5 @@
+gate,value,target,margin,passed
+required_recall,1.0,0.85,0.15,True
+lift_vs_best_raw_existing,2183.94,50.0,2133.94,True
+lift_vs_best_packaged_existing,50.21,50.0,0.21,True
+lift_vs_best_dense_packaged_stress,30.48,10.0,20.48,True

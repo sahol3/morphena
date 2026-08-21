@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morphena paper figures</title>
+<style>
+  :root {
+    --blue: #2453D4; --red: #C7261D; --green: #0E7C46;
+    --orange: #E56A00; --yellow: #8F6B00; --ink: #141414;
+    --muted: #7A7A7A; --line: #DCDCDC; --bg: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.6 "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { border-bottom: 3px solid var(--ink); padding-bottom: 20px; margin-bottom: 34px; }
+  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .rule { display: flex; height: 6px; margin: 18px 0 0; }
+  .rule i { flex: 1; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px; margin: 0 0 40px; }
+  .stat { border: 1px solid var(--line); border-left: 4px solid var(--blue);
+           padding: 14px 16px; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -0.02em; }
+  .stat span { color: var(--muted); font-size: 12px; text-transform: uppercase;
+                letter-spacing: 0.06em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+           gap: 26px; }
+  .card { margin: 0; border: 1px solid var(--line); background: #fff; }
+  .card img { width: 100%; height: auto; display: block; }
+  figcaption { padding: 11px 15px; border-top: 1px solid var(--line);
+                font-size: 12.5px; line-height: 1.45; }
+  .cap { display: block; color: var(--ink); }
+  .cap b { color: var(--blue); }
+  .dl { display: block; margin-top: 7px; font-size: 11.5px; color: var(--muted); }
+  .dl a { color: var(--blue); text-decoration: none; }
+  .dl a:hover { text-decoration: underline; }
+  h2 { font-size: 18px; margin: 46px 0 14px; }
+  ul.files { padding-left: 18px; }
+  ul.files a { color: var(--blue); }
+  footer { margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--line);
+            color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Morphena: dual-channel evidence compilation</h1>
+    <p class="sub">Figure and data bundle for the theoretical paper. All values are internal,
+    controlled measurements produced by the runs listed at the bottom of this page.</p>
+    <div class="rule">
+      <i style="background:var(--blue)"></i><i style="background:var(--red)"></i>
+      <i style="background:var(--yellow)"></i><i style="background:var(--green)"></i>
+      <i style="background:var(--orange)"></i><i style="background:var(--ink)"></i>
+    </div>
+  </header>
+  <section class="stats">
+    <div class="stat" style="border-left-color:#2453D4"><b>1.00</b><span>event recall</span></div>
+    <div class="stat" style="border-left-color:#C7261D"><b>1.00</b><span>required-state recall</span></div>
+    <div class="stat" style="border-left-color:#0E7C46"><b>1.00</b><span>answer accuracy</span></div>
+    <div class="stat" style="border-left-color:#E56A00"><b>1.00</b><span>citation integrity</span></div>
+    <div class="stat" style="border-left-color:#8F6B00"><b>164</b><span>package tokens</span></div>
+    <div class="stat" style="border-left-color:#141414"><b>27/27</b><span>regression checks pass</span></div>
+  </section>
+  <div class="grid">
+      <figure class="card">
+        <a href="figures/fig01_sampling_problem.png" target="_blank" rel="noopener">
+          <img src="figures/fig01_sampling_problem.svg" alt="Figure 1. Where each sampler spends its frames on a 90-second source with twelve annotated sub-second events. Frame counts appear at the right of each row. Both uniform rows are reconstructed from the benchmark's own baseline definitions." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 1.</b> Where each sampler spends its frames on a 90-second source with twelve annotated sub-second events. Frame counts appear at the right of each row. Both uniform rows are reconstructed from the benchmark's own baseline definitions.</span>
+          <span class="dl"><a href="figures/fig01_sampling_problem.svg">SVG</a> &middot; <a href="figures/fig01_sampling_problem.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig02_architecture.png" target="_blank" rel="noopener">
+          <img src="figures/fig02_architecture.svg" alt="Figure 2. The dual-channel architecture. Cheap exhaustive signals produce a candidate frontier; a budgeted selector decides where the expensive qualitative channel is allowed to look." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 2.</b> The dual-channel architecture. Cheap exhaustive signals produce a candidate frontier; a budgeted selector decides where the expensive qualitative channel is allowed to look.</span>
+          <span class="dl"><a href="figures/fig02_architecture.svg">SVG</a> &middot; <a href="figures/fig02_architecture.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig03_fusion_timeline.png" target="_blank" rel="noopener">
+          <img src="figures/fig03_fusion_timeline.svg" alt="Figure 3. Fusion inputs and selected evidence on the real-world clip. The upper panel shows the visual change score, the stable-state information score, and detected audio peaks. The lower panel shows which policy proposed each retained frame." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 3.</b> Fusion inputs and selected evidence on the real-world clip. The upper panel shows the visual change score, the stable-state information score, and detected audio peaks. The lower panel shows which policy proposed each retained frame.</span>
+          <span class="dl"><a href="figures/fig03_fusion_timeline.svg">SVG</a> &middot; <a href="figures/fig03_fusion_timeline.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig04_hierarchy.png" target="_blank" rel="noopener">
+          <img src="figures/fig04_hierarchy.svg" alt="Figure 4. Package composition and total cost on the real-world clip. Contact sheets buy the temporal map, detail frames buy local confirmation, and grounded text carries the citations." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 4.</b> Package composition and total cost on the real-world clip. Contact sheets buy the temporal map, detail frames buy local confirmation, and grounded text carries the citations.</span>
+          <span class="dl"><a href="figures/fig04_hierarchy.svg">SVG</a> &middot; <a href="figures/fig04_hierarchy.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig05_protocol.png" target="_blank" rel="noopener">
+          <img src="figures/fig05_protocol.svg" alt="Figure 5. The evaluation protocol. Token reduction is one of four measured outcomes, and on its own it decides nothing." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 5.</b> The evaluation protocol. Token reduction is one of four measured outcomes, and on its own it decides nothing.</span>
+          <span class="dl"><a href="figures/fig05_protocol.svg">SVG</a> &middot; <a href="figures/fig05_protocol.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig06_frontier.png" target="_blank" rel="noopener">
+          <img src="figures/fig06_frontier.svg" alt="Figure 6. Representation cost against the editorial fidelity proxy on both benchmarks. Up and to the left is better. The fidelity proxy is each benchmark's own weighted score, not human edit preference." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 6.</b> Representation cost against the editorial fidelity proxy on both benchmarks. Up and to the left is better. The fidelity proxy is each benchmark's own weighted score, not human edit preference.</span>
+          <span class="dl"><a href="figures/fig06_frontier.svg">SVG</a> &middot; <a href="figures/fig06_frontier.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig07_event_benchmark.png" target="_blank" rel="noopener">
+          <img src="figures/fig07_event_benchmark.svg" alt="Figure 7. Every method on the event benchmark. The left panel shows what each method finds. The right panel shows what finding it costs." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 7.</b> Every method on the event benchmark. The left panel shows what each method finds. The right panel shows what finding it costs.</span>
+          <span class="dl"><a href="figures/fig07_event_benchmark.svg">SVG</a> &middot; <a href="figures/fig07_event_benchmark.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig08_task_benchmark.png" target="_blank" rel="noopener">
+          <img src="figures/fig08_task_benchmark.svg" alt="Figure 8. Referred-state recall against cost across all baselines, including phase-swept and dense uniform contact-sheet adversaries." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 8.</b> Referred-state recall against cost across all baselines, including phase-swept and dense uniform contact-sheet adversaries.</span>
+          <span class="dl"><a href="figures/fig08_task_benchmark.svg">SVG</a> &middot; <a href="figures/fig08_task_benchmark.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig09_answerability.png" target="_blank" rel="noopener">
+          <img src="figures/fig09_answerability.svg" alt="Figure 9. Package-grounded answerability. Answers are decoded from the delivered contact-sheet cells and must carry a matching citation." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 9.</b> Package-grounded answerability. Answers are decoded from the delivered contact-sheet cells and must carry a matching citation.</span>
+          <span class="dl"><a href="figures/fig09_answerability.svg">SVG</a> &middot; <a href="figures/fig09_answerability.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig10_real_world.png" target="_blank" rel="noopener">
+          <img src="figures/fig10_real_world.svg" alt="Figure 10. The same real clip under the balanced and forensic selection profiles. Forensic mode is not an efficiency claim. It is the deliberate high-cost operating point the framework predicts should exist." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 10.</b> The same real clip under the balanced and forensic selection profiles. Forensic mode is not an efficiency claim. It is the deliberate high-cost operating point the framework predicts should exist.</span>
+          <span class="dl"><a href="figures/fig10_real_world.svg">SVG</a> &middot; <a href="figures/fig10_real_world.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig11_selection_mix.png" target="_blank" rel="noopener">
+          <img src="figures/fig11_selection_mix.svg" alt="Figure 11. How the budget was spent on the real clip: which policy proposed each retained frame, and the distribution of gaps between retained frames." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 11.</b> How the budget was spent on the real clip: which policy proposed each retained frame, and the distribution of gaps between retained frames.</span>
+          <span class="dl"><a href="figures/fig11_selection_mix.svg">SVG</a> &middot; <a href="figures/fig11_selection_mix.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig12_math_regression.png" target="_blank" rel="noopener">
+          <img src="figures/fig12_math_regression.svg" alt="Figure 12. The closed-form regression contract. Each block is one executable check on a formula or invariant stated in this paper." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 12.</b> The closed-form regression contract. Each block is one executable check on a formula or invariant stated in this paper.</span>
+          <span class="dl"><a href="figures/fig12_math_regression.svg">SVG</a> &middot; <a href="figures/fig12_math_regression.png">PNG</a></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="figures/fig13_gates.png" target="_blank" rel="noopener">
+          <img src="figures/fig13_gates.svg" alt="Figure 13. Every reported evidence-per-token lift and its regression gate. These are internal, controlled measurements against the named baselines." loading="lazy">
+        </a>
+        <figcaption>
+          <span class="cap"><b>Figure 13.</b> Every reported evidence-per-token lift and its regression gate. These are internal, controlled measurements against the named baselines.</span>
+          <span class="dl"><a href="figures/fig13_gates.svg">SVG</a> &middot; <a href="figures/fig13_gates.png">PNG</a></span>
+        </figcaption>
+      </figure>
+  </div>
+  <h2>The paper</h2>
+  <ul class="files">
+    <li><a href="Morphena-theoretical-paper.pdf">Morphena-theoretical-paper.pdf</a>
+      &mdash; the full typeset paper, figures and tables included</li>
+  </ul>
+  <h2>Raw data</h2>
+  <ul class="files">
+    <li><a href="data/t10_all_lift_gates.csv">t10_all_lift_gates.csv</a></li>
+    <li><a href="data/t1_event_benchmark.csv">t1_event_benchmark.csv</a></li>
+    <li><a href="data/t2_event_gates.csv">t2_event_gates.csv</a></li>
+    <li><a href="data/t3_task_benchmark_long.csv">t3_task_benchmark_long.csv</a></li>
+    <li><a href="data/t3_task_benchmark_short.csv">t3_task_benchmark_short.csv</a></li>
+    <li><a href="data/t4_task_gates_long.csv">t4_task_gates_long.csv</a></li>
+    <li><a href="data/t4_task_gates_short.csv">t4_task_gates_short.csv</a></li>
+    <li><a href="data/t5_answerability.csv">t5_answerability.csv</a></li>
+    <li><a href="data/t6_answerability_questions.csv">t6_answerability_questions.csv</a></li>
+    <li><a href="data/t7_answerability_gates.csv">t7_answerability_gates.csv</a></li>
+    <li><a href="data/t8_math_regression.csv">t8_math_regression.csv</a></li>
+    <li><a href="data/t9_real_world.csv">t9_real_world.csv</a></li>
+    <li><a href="data/summary.json">summary.json</a></li>
+    <li><a href="data/captions.json">captions.json</a></li>
+  </ul>
+  <footer>
+    Figures are 300dpi PNG and vector SVG on a white background, restricted to blue, red,
+    yellow, green, orange, black and white. Regenerate with
+    <code>python docs/research-paper/experiments/analyze.py</code>.
+  </footer>
+</div>
+</body>
+</html>

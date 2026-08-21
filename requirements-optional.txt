@@ -1,0 +1,5 @@
+open_clip_torch
+torch
+timm
+openai-whisper
+faster-whisper

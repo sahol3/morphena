@@ -1,0 +1,3 @@
+profile,keyframes,coverage,readiness,observability,tokens,every_frame_tokens,reduction
+balanced,61,100.0,99.4,95.8,28466,953160,33.5
+forensic,611,100.0,100.0,100.0,150502,953160,6.3

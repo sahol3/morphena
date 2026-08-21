@@ -1,0 +1,15 @@
+{
+  "fig01_sampling_problem": "Figure 1. Where each sampler spends its frames on a 90-second source with twelve annotated sub-second events. Frame counts appear at the right of each row. Both uniform rows are reconstructed from the benchmark's own baseline definitions.",
+  "fig02_architecture": "Figure 2. The dual-channel architecture. Cheap exhaustive signals produce a candidate frontier; a budgeted selector decides where the expensive qualitative channel is allowed to look.",
+  "fig03_fusion_timeline": "Figure 3. Fusion inputs and selected evidence on the real-world clip. The upper panel shows the visual change score, the stable-state information score, and detected audio peaks. The lower panel shows which policy proposed each retained frame.",
+  "fig04_hierarchy": "Figure 4. Package composition and total cost on the real-world clip. Contact sheets buy the temporal map, detail frames buy local confirmation, and grounded text carries the citations.",
+  "fig05_protocol": "Figure 5. The evaluation protocol. Token reduction is one of four measured outcomes, and on its own it decides nothing.",
+  "fig06_frontier": "Figure 6. Representation cost against the editorial fidelity proxy on both benchmarks. Up and to the left is better. The fidelity proxy is each benchmark's own weighted score, not human edit preference.",
+  "fig07_event_benchmark": "Figure 7. Every method on the event benchmark. The left panel shows what each method finds. The right panel shows what finding it costs.",
+  "fig08_task_benchmark": "Figure 8. Referred-state recall against cost across all baselines, including phase-swept and dense uniform contact-sheet adversaries.",
+  "fig09_answerability": "Figure 9. Package-grounded answerability. Answers are decoded from the delivered contact-sheet cells and must carry a matching citation.",
+  "fig10_real_world": "Figure 10. The same real clip under the balanced and forensic selection profiles. Forensic mode is not an efficiency claim. It is the deliberate high-cost operating point the framework predicts should exist.",
+  "fig11_selection_mix": "Figure 11. How the budget was spent on the real clip: which policy proposed each retained frame, and the distribution of gaps between retained frames.",
+  "fig12_math_regression": "Figure 12. The closed-form regression contract. Each block is one executable check on a formula or invariant stated in this paper.",
+  "fig13_gates": "Figure 13. Every reported evidence-per-token lift and its regression gate. These are internal, controlled measurements against the named baselines."
+}

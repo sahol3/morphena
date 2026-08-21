@@ -1,0 +1,125 @@
+{
+  "profiles": {
+    "short": {
+      "max_duration_s": 300,
+      "budget_formula": "min(160, max(40, duration_s / 1.5))",
+      "transcript_default": false
+    },
+    "long": {
+      "min_duration_s": 300,
+      "budget_formula": "min(400, max(120, duration_s / 3))",
+      "transcript_default": true,
+      "section_target_s": 90
+    }
+  },
+  "scene_detection": {
+    "detector": "auto",
+    "content_threshold": 27.0,
+    "min_scene_len_s": 0.4,
+    "adaptive_switch_duration_s": 60
+  },
+  "keyframes": {
+    "change_score_weights": {
+      "pixel": 0.55,
+      "laplacian": 0.25,
+      "histogram": 0.15,
+      "entropy": 0.05
+    },
+    "downscale": [64, 36],
+    "selector": "frontier_policy_ensemble_v1 + observability_gain + paired_state_probe + frame_information_probe + flash_context_probe + audio_peak_frontier + forensic_frame_stream",
+    "selection_profiles": ["balanced", "event", "storyboard", "forensic"],
+    "per_scene_threshold": "mean + 0.5*std plus local-peak, paired-state-probe, frame-information, flash-context, and coverage-anchor policies",
+    "selection_audit": "salience_recall + salience_mass_capture + state_observability over selected-frame sensor kernel",
+    "min_gap_s": 0.25,
+    "max_per_scene": 24,
+    "embed": "none",
+    "dedup_threshold": 0.92,
+    "jpeg_quality": 90
+  },
+  "motion": {
+    "flow_scale": 0.25,
+    "sample_stride": 2,
+    "report_min_magnitude": 0.5
+  },
+  "audio": {
+    "profile": "streaming_rms_v1",
+    "default": "auto",
+    "sample_rate": 8000,
+    "peak_z": 2.7,
+    "transient_z": 2.4,
+    "silence_ratio": 0.08,
+    "min_silence_s": 0.35
+  },
+  "spatial_reframe": {
+    "default": "off",
+    "supported_aspects": ["9:16"],
+    "source": "motion_center_of_mass_plus_optional_haar_faces",
+    "smoothing": 0.72,
+    "renderer": "bounded_crop_expression"
+  },
+  "transcript": {
+    "model": "small",
+    "section_target_s": 90
+  },
+  "package": {
+    "grid_cols": 3,
+    "grid_rows": 3,
+    "cell_width": 512,
+    "cell_height": 288,
+    "brief_mode": "full",
+    "label_cells": true,
+    "detail_top_k": 8,
+    "short_target_tokens": 32000,
+    "long_target_tokens": 90000
+  },
+  "object_probe": {
+    "backend": "opencv_dnn_onnx_optional",
+    "default_max_frames": 8,
+    "run_scope": "highlight_and_high_salience_keyframes_only",
+    "required": false,
+    "unsupported_shape_status": "unsupported_output_shape"
+  },
+  "coverage": {
+    "short_max_gap_s": 3.0,
+    "long_max_gap_s": 8.0,
+    "coverage_target": 88.0,
+    "readiness_target": 0.0,
+    "observability_target": 0.0,
+    "qa_min_coverage": 65.0,
+    "max_refine_passes": 2,
+    "refine_multiplier": 1.45,
+    "score_formula": "0.45*(0.60*scene_count_score + 0.40*scene_duration_score) + 0.35*cadence_score + 0.20*motion_score",
+    "state_observability_formula": "100*(0.80*signal_capture + 0.20*temporal_state_coverage)",
+    "evidence_readiness_formula": "0.30*scene_score + 0.15*cadence_score + 0.15*motion_score + 0.25*salience_capture_score + 0.15*state_observability_score",
+    "forensic_100_rule": "selection_profile=forensic with auto budget sets budget=n_frames, min_gap_s=0, coverage/readiness/observability targets=100"
+  },
+  "token_model": {
+    "patch_size": 28,
+    "standard": {
+      "max_edge": 1568,
+      "max_tokens": 1568
+    },
+    "high": {
+      "max_edge": 2576,
+      "max_tokens": 4784
+    }
+  },
+  "benchmark": {
+    "selector_min_efficiency_lift_vs_1fps": 5.0,
+    "selector_min_hard_baseline_lift": 10.0,
+    "selector_min_token_lift_vs_every_frame": 10.0,
+    "selector_min_event_recall": 0.85,
+    "task_min_required_recall": 0.85,
+    "task_min_best_raw_lift": 50.0,
+    "task_min_best_packaged_lift": 50.0,
+    "task_min_dense_packaged_stress_lift": 10.0,
+    "answerability_min_accuracy": 0.95,
+    "answerability_min_citation_integrity": 1.0,
+    "answerability_min_package_index_integrity": 1.0,
+    "answerability_min_best_packaged_lift": 50.0,
+    "answerability_min_dense_packaged_stress_lift": 25.0,
+    "portfolio_min_event_hard_raw_lift": 10.0,
+    "portfolio_min_task_existing_lift": 50.0,
+    "portfolio_min_task_dense_packaged_stress_lift": 10.0
+  }
+}

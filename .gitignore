@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+frame-forge-runs/
+*.log
+*.zip
+real-world.mp4
+.DS_Store
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Internal dev notes and generated experiment data -- not part of the public
+# repo. See docs/research-paper/experiments/README.md for how to regenerate
+# raw/ locally.
+.memory/
+docs/research-paper/experiments/raw/

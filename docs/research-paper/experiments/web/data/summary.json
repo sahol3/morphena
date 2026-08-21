@@ -1,0 +1,19 @@
+{
+  "event_recall": 1.0,
+  "event_tokens": 3615,
+  "event_utility_per_10k": 2.6033,
+  "event_observability": 74.2,
+  "task_required_recall": 1.0,
+  "task_package_tokens": 164,
+  "answer_accuracy": 1.0,
+  "citation_integrity": 1.0,
+  "package_index_integrity": 1.0,
+  "answer_questions": 16,
+  "math_tests": 27,
+  "math_failures": 0,
+  "math_ok": true,
+  "rw_keyframes": 61,
+  "rw_coverage": 100.0,
+  "rw_observability": 95.8,
+  "rw_reduction": 33.5
+}

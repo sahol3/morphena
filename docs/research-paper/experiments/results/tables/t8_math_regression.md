@@ -1,0 +1,31 @@
+**Closed-form regression checks on the paper's formulas**
+
+| check | passed |
+| --- | --- |
+| test_token_math | yes |
+| test_selection_invariants | yes |
+| test_frontier_selector_retains_needle_peak | yes |
+| test_forensic_selector_reaches_full_observability | yes |
+| test_audio_profile_contract_and_selector_boost | yes |
+| test_flash_context_probe_emits_neighbors | yes |
+| test_observability_rewards_nearby_evidence | yes |
+| test_coverage_cli | yes |
+| test_helpers_and_model_context | yes |
+| test_control_contract | yes |
+| test_answerability_math_contract | yes |
+| test_detail_dossier_atoms_and_motifs | yes |
+| test_agent_memory_coordinate_contract | yes |
+| test_routing_word_boundaries | yes |
+| test_dedup_checks_all_kept_frames | yes |
+| test_dp_sections_prefer_speech_pauses | yes |
+| test_lazy_greedy_matches_exhaustive_greedy | yes |
+| test_camera_motion_decomposition | yes |
+| test_letterbox_fit_preserves_aspect | yes |
+| test_reframe_smoothing_holds_subject | yes |
+| test_rank_normalization_robustness | yes |
+| test_onnx_layout_dispatch | yes |
+| test_scene_confidence_calibration | yes |
+| test_semantic_index_and_slice_math | yes |
+| test_spectral_saliency_locates_detail | yes |
+| test_patch_heatmap_math | yes |
+| test_waterfill_sheet_math | yes |
